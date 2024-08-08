@@ -51,8 +51,8 @@ def getHantei(preValue,volt,cnt):
 
     if cnt <= 1000 and volt > 15:
         return 0,volt,cnt
-#    elif cnt <= 1000 and volt < 2:
-    elif cnt <= 45000 and volt < 2:
+    elif cnt <= 1000 and volt < 2:
+#    elif cnt <= 45000 and volt < 2:
         return 0,volt,cnt
 
     elif cnt > 45000 and volt < 2:
@@ -81,7 +81,7 @@ def getHantei(preValue,volt,cnt):
         if ser.isOpen():
             ser.write(a.encode('ascii'))
             ser.flush()
-#            os.system("shutdown -h now")
+            os.system("shutdown -h now")
 
         return 1,volt,cnt
 #        return 0,volt,cnt
