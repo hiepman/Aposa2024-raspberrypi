@@ -124,7 +124,7 @@ func write_file(paths []string, target_name string, url string) []string {
 var client = &http.Client{}
 
 func file_upload(file_path string, target_name string, url string) (int, error) {
-	token := "SugiharaAoyamaKanekoAposa2"
+	token := "ABCDEFGH"// "SugiharaAoyamaKanekoAposa2"
 	var buf bytes.Buffer
 	w := multipart.NewWriter(&buf)
 
@@ -145,7 +145,7 @@ func file_upload(file_path string, target_name string, url string) (int, error) 
 	//    req, err := http.NewRequest("POST", "http://34.84.232.108:10080/upload/" + target_name, &buf)
 	//    req, err := http.NewRequest("POST", "https://stk-aposa.com:10090/upload/" + target_name, &buf)
 	//req, err := http.NewRequest("POST", "https://taiwan.dockern.com:10090/upload/"+target_name, &buf)
-	req, err := http.NewRequest("POST", url+":10090/upload/"+target_name, &buf)
+	req, err := http.NewRequest("POST", url +"/upload/" + target_name, &buf)    //("POST", url+":10090/upload/"+target_name, &buf)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "fatal: error: %s", err.Error())
 	}

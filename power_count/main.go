@@ -48,7 +48,12 @@ func main() {
     powerGoodCount := systemData.PowerGoodCount
 
     // POSTデータを作成する
-    postData := map[string]int{"powerGoodCount": powerGoodCount}
+//    postData := map[string]int{"powerGoodCount": powerGoodCount}
+
+    postData := map[string]interface{}{
+	"powerGoodCount": powerGoodCount,
+	"name": "APOSA3",
+    }
     jsonData, err := json.Marshal(postData)
     if err != nil {
         fmt.Printf("JSONデータの作成に失敗しました: %v\n", err)
@@ -56,13 +61,13 @@ func main() {
     }
 
     // HTTPリクエストを作成する
-    req, err := http.NewRequest("POST", "https://mci-a.stk-aposa.com:10070/upload", bytes.NewBuffer(jsonData))
+    req, err := http.NewRequest("POST", "http://115.78.227.83:10070/upload", bytes.NewBuffer(jsonData))
     if err != nil {
         fmt.Printf("リクエストの作成に失敗しました: %v\n", err)
         return
     }
     req.Header.Set("Content-Type", "application/json")
-    req.Header.Set("Authorization", "Bearer ABCDEFG")
+    req.Header.Set("Authorization", "Bearer ABCDEFGH")
 
     // HTTPリクエストを送信する
     client := &http.Client{}
