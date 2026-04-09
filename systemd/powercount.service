@@ -1,0 +1,13 @@
+[Unit]
+Description=upload powercount
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/Aposa2024-raspberrypi/power_count
+ExecStart=/root/Aposa2024-raspberrypi/power_count/main
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
